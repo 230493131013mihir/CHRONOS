@@ -38,15 +38,19 @@ Our platform offers an elegant digital shopping experience with curated collecti
 
 This project is developed collaboratively by a five-member team using Git and GitHub.
 
-| Role | Responsibility |
-|---|---|
-| Team Leader | Foundation & Integration |
-| Member 1 | Homepage & Editorial |
-| Member 2 | Catalog & Filters |
-| Member 3 | Product Details |
-| Member 4 | Cart & Checkout |
-| Member 5 | Journal & Wishlist |
+## Team Members
 
+| Name | Role | Responsibilities |
+|---|---|---|
+| Mihir | Team Leader | Project Foundation, GitHub Management & Integration |
+| Kunal | Frontend Developer | Homepage & Editorial |
+| Vaishnavi | Frontend Developer | Product Catalog & Filters |
+| Om | Frontend Developer | Product Details & Interactive Features |
+| Roshni | Frontend Developer | Cart, Checkout, Journal & Wishlist |
+
+### Git Branch Strategy
+
+Each team member will work on a dedicated feature branch. All completed features will be submitted through Pull Requests and reviewed before merging into `main`.
 ## Git Workflow
 
 Each team member will work on a dedicated feature branch. Changes will be submitted through Pull Requests and reviewed before merging into the main branch.
