@@ -1,0 +1,121 @@
+/* CHRONOS — Product Catalog Editorial Styles */
+
+.chronos-hairline {
+  border-color: rgba(198, 161, 91, 0.38);
+}
+
+.chronos-hairline-subtle {
+  border-color: rgba(23, 23, 23, 0.1);
+}
+
+.chronos-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Dual-Range Price Slider */
+.chronos-range-track {
+  position: relative;
+  height: 2px;
+  background-color: #dfd6c6;
+  border-radius: 9999px;
+}
+
+.chronos-range-active {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-color: #c6a15b;
+  border-radius: 9999px;
+}
+
+.chronos-range-input {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  transform: translateY(-50%);
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  pointer-events: none;
+  margin: 0;
+}
+
+.chronos-range-input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 14px;
+  height: 14px;
+  background-color: #171717;
+  border: 2px solid #c6a15b;
+  border-radius: 0px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.chronos-range-input::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background-color: #a8894e;
+}
+
+.chronos-range-input::-moz-range-thumb {
+  pointer-events: auto;
+  width: 14px;
+  height: 14px;
+  background-color: #171717;
+  border: 2px solid #c6a15b;
+  border-radius: 0px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.chronos-range-input::-moz-range-thumb:hover {
+  transform: scale(1.15);
+  background-color: #a8894e;
+}
+
+/* Custom thin editorial scrollbar for filter drawer */
+.chronos-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chronos-scroll::-webkit-scrollbar-track {
+  background: #f6f1e8;
+}
+
+.chronos-scroll::-webkit-scrollbar-thumb {
+  background: rgba(198, 161, 91, 0.5);
+}
+
+.chronos-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a8894e;
+}
+
+/* Loading skeleton shimmer */
+@keyframes chronos-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.chronos-skeleton {
+  background: linear-gradient(
+    90deg,
+    #efe8db 25%,
+    #f6f1e8 50%,
+    #efe8db 75%
+  );
+  background-size: 200% 100%;
+  animation: chronos-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Luxury image container subtle aspect ratio */
+.chronos-watch-frame {
+  aspect-ratio: 4 / 5;
+  background-color: #eae2d3;
+}
