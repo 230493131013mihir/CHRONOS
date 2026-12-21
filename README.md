@@ -40,13 +40,13 @@ This project is developed collaboratively by a five-member team using Git and Gi
 
 ## Team Members
 
-| Name | Role | Responsibilities |
-|---|---|---|
-| Mihir | Team Leader | Project Foundation, GitHub Management & Integration |
-| Kunal | Frontend Developer | Homepage & Editorial |
-| Vaishnavi | Frontend Developer | Product Catalog & Filters |
-| Om | Frontend Developer | Product Details & Interactive Features |
-| Roshni | Frontend Developer | Cart, Checkout, Journal & Wishlist |
+| Name      | Role        |         Responsibilities                            |
+|-----------|-------------|-----------------------------------------------------|
+| Mihir     | Team Leader | Project Foundation, GitHub Management & Integration |
+| Kunal     | Frontend Developer | Homepage & Editorial                         |
+| Vaishnavi | Frontend Developer | Product Catalog & Filters                    |
+| Om        | Frontend Developer | Product Details & Interactive Features       |
+| Roshni    | Frontend Developer | Cart, Checkout, Journal & Wishlist           |
 
 ### Git Branch Strategy
 
