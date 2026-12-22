@@ -1,154 +1,49 @@
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowLeft } from 'lucide-react';
+import { useCart } from '../context/CartContext.jsx';
 
-import { useState } from "react";
-import { useShop } from "../context/ShopContext";
-import { useNavigate } from "react-router-dom";
+const LUXURY_EASE = [0.22, 1, 0.36, 1];
 
-function Checkout() {
-  const { cart, cartTotal } = useShop();
-  const navigate = useNavigate();
-
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    address: "",
-    city: "",
-    pincode: "",
-    payment: "COD",
-  });
-
-  const [success, setSuccess] = useState(false);
-
-  const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (cart.length === 0) {
-      alert("Your cart is empty!");
-      return;
-    }
-
-    setSuccess(true);
-  };
-
-  if (success) {
-    return (
-      <div className="min-h-screen bg-[#0c0c0c] text-[#f5f0e8] flex items-center justify-center text-center px-6">
-        <div>
-          <h1 className="text-4xl text-[#c5a46d] font-serif">
-            Thank You!
-          </h1>
-          <p className="mt-4 text-gray-300">
-            Your order details have been submitted.
-          </p>
-          <button
-            onClick={() => navigate("/")}
-            className="mt-8 bg-[#c5a46d] text-black px-8 py-3"
-          >
-            Return Home
-          </button>
-        </div>
-      </div>
-    );
-  }
+/**
+ * TEMPORARY PLACEHOLDER — Route: /checkout
+ * Assigned owner: Roshni (branch: feat/cart-checkout)
+ * Replace this file with the full checkout experience and order confirmation flow.
+ */
+export default function Checkout() {
+  const { itemCount, cartTotal } = useCart();
 
   return (
-    <div className="min-h-screen bg-[#0c0c0c] text-[#f5f0e8] px-6 py-12">
-      <div className="max-w-5xl mx-auto">
-
-        <h1 className="text-4xl font-serif text-[#c5a46d] mb-10">
-          Secure Checkout
+    <section className="chronos-container flex min-h-[70vh] flex-col items-center justify-center py-24 text-center">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: LUXURY_EASE }}
+        className="max-w-2xl"
+      >
+        <p className="eyebrow-gold">Temporary Placeholder · feat/cart-checkout</p>
+        <h1 className="mt-5 font-serif text-4xl font-normal tracking-wide text-ivory sm:text-5xl">
+          Checkout
         </h1>
+        <div className="gold-divider mx-auto my-8 w-40" />
+        <p className="text-sm leading-relaxed text-slate-muted sm:text-base">
+          This route is ready for <span className="text-ivory">Roshni</span> to implement the
+          checkout workflow and order confirmation using{' '}
+          <code className="text-ivory">useCart()</code>.
+        </p>
 
-        <div className="grid md:grid-cols-2 gap-12">
-
-          <form onSubmit={handleSubmit} className="space-y-5">
-
-            {[
-              ["name", "Full Name", "text"],
-              ["email", "Email Address", "email"],
-              ["phone", "Phone Number", "tel"],
-              ["address", "Delivery Address", "text"],
-              ["city", "City", "text"],
-              ["pincode", "PIN Code", "text"],
-            ].map(([name, label, type]) => (
-              <div key={name}>
-                <label className="block mb-2 text-sm text-gray-300">
-                  {label}
-                </label>
-
-                <input
-                  required
-                  type={type}
-                  name={name}
-                  value={form[name]}
-                  onChange={handleChange}
-                  className="w-full bg-[#171717] border border-gray-700 p-3 outline-none focus:border-[#c5a46d]"
-                />
-              </div>
-            ))}
-
-            <div>
-              <label className="block mb-2 text-sm">
-                Payment Method
-              </label>
-
-              <select
-                name="payment"
-                value={form.payment}
-                onChange={handleChange}
-                className="w-full bg-[#171717] border border-gray-700 p-3"
-              >
-                <option value="COD">Cash on Delivery</option>
-                <option value="UPI">UPI</option>
-                <option value="Card">Credit / Debit Card</option>
-              </select>
-            </div>
-
-            <button
-              type="submit"
-              disabled={cart.length === 0}
-              className="w-full bg-[#c5a46d] text-black py-4 font-semibold disabled:opacity-40"
-            >
-              Place Order
-            </button>
-
-          </form>
-
-          <div className="bg-[#171717] p-6 h-fit">
-            <h2 className="text-2xl font-serif mb-6">
-              Order Summary
-            </h2>
-
-            {cart.map((item) => (
-              <div
-                key={item.id}
-                className="flex justify-between border-b border-gray-700 py-4 gap-4"
-              >
-                <span>{item.name} × {item.quantity}</span>
-                <span>
-                  ₹{(item.price * item.quantity).toLocaleString("en-IN")}
-                </span>
-              </div>
-            ))}
-
-            <div className="flex justify-between mt-6 text-xl text-[#c5a46d]">
-              <span>Total</span>
-              <span>₹{cartTotal.toLocaleString("en-IN")}</span>
-            </div>
-
-          </div>
-
+        <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-6 border border-platinum/15 bg-charcoal px-6 py-4 text-xs uppercase tracking-[0.2em] text-platinum">
+          <span>Items in Bag: {itemCount}</span>
+          <span className="text-gold">Total: ${cartTotal.toLocaleString()}</span>
         </div>
-      </div>
-    </div>
+
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <Link to="/collection" className="btn-outline-gold">
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
+            Continue Browsing
+          </Link>
+        </div>
+      </motion.div>
+    </section>
   );
 }
-
-export default Checkout;

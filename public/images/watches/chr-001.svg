@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="MAISON VALCOUR MERIDIAN">
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#1B1B22"/>
+      <stop offset="60%" stop-color="#0B0B0D"/>
+      <stop offset="100%" stop-color="#040406"/>
+    </radialGradient>
+    <linearGradient id="metalGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F0D89C"/>
+      <stop offset="35%" stop-color="#C5A059"/>
+      <stop offset="62%" stop-color="#7D6027"/>
+      <stop offset="100%" stop-color="#E8C97F"/>
+    </linearGradient>
+    <radialGradient id="dialGrad" cx="46%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </radialGradient>
+    <linearGradient id="crystalSheen" x1="20%" y1="10%" x2="80%" y2="85%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="strapVignette" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.65"/>
+      <stop offset="22%" stop-color="#000" stop-opacity="0.05"/>
+      <stop offset="78%" stop-color="#000" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.65"/>
+    </linearGradient>
+    <filter id="caseShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="26" stdDeviation="28" flood-color="#000" flood-opacity="0.85"/>
+    </filter>
+    <filter id="handShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.65"/>
+    </filter>
+    <filter id="lumeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+  </defs>
+
+  <rect width="800" height="800" fill="url(#studioBg)"/>
+  
+
+  
+    <g opacity="1">
+      <rect x="318" y="0" width="164" height="195" fill="#2B1F16" />
+      <rect x="318" y="605" width="164" height="195" fill="#2B1F16" />
+      
+      
+      <line x1="333" y1="6" x2="333" y2="188" stroke="#C5A059" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="7 6"/>
+      <line x1="467" y1="6" x2="467" y2="188" stroke="#C5A059" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="7 6"/>
+      <line x1="333" y1="612" x2="333" y2="794" stroke="#C5A059" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="7 6"/>
+      <line x1="467" y1="612" x2="467" y2="794" stroke="#C5A059" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="7 6"/>
+      <rect x="318" y="0" width="164" height="195" fill="url(#strapVignette)" />
+      <rect x="318" y="605" width="164" height="195" fill="url(#strapVignette)" />
+    </g>
+
+  <!-- Watch Case & Lugs -->
+  <g filter="url(#caseShadow)" opacity="1">
+    <!-- Lugs -->
+    <path d="M276 205 L318 148 L340 162 L322 246 Z" fill="url(#metalGrad)"/>
+    <path d="M524 205 L482 148 L460 162 L478 246 Z" fill="url(#metalGrad)"/>
+    <path d="M276 595 L318 652 L340 638 L322 554 Z" fill="url(#metalGrad)"/>
+    <path d="M524 595 L482 652 L460 638 L478 554 Z" fill="url(#metalGrad)"/>
+
+    <!-- Crown & Pushers -->
+    <rect x="646" y="378" width="28" height="44" rx="5" fill="url(#metalGrad)" stroke="#7D6027" stroke-width="1"/>
+    <rect x="614" y="264" width="26" height="32" rx="4" transform="rotate(-30 627 280)" fill="url(#metalGrad)" stroke="#7D6027" stroke-width="1"/>
+           <rect x="614" y="504" width="26" height="32" rx="4" transform="rotate(30 627 520)" fill="url(#metalGrad)" stroke="#7D6027" stroke-width="1"/>
+
+    <!-- Outer Case -->
+    <circle cx="400" cy="400" r="250" fill="url(#metalGrad)"/>
+    <circle cx="400" cy="400" r="236" fill="#7D6027" opacity="0.55"/>
+    <circle cx="400" cy="400" r="232" fill="url(#metalGrad)"/>
+  </g>
+
+  
+      <circle cx="400" cy="400" r="228" fill="#111114" stroke="#2f2f35" stroke-width="1.5"/>
+      <g opacity="0.82">
+        <text x="543.2" y="245.0" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="0.5" fill="#E8E4DA">400</text><text x="589.0" y="303.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="0.5" fill="#E8E4DA">300</text><text x="611.9" y="374.2" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="0.5" fill="#E8E4DA">240</text><text x="609.3" y="448.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="0.5" fill="#E8E4DA">200</text><text x="563.9" y="541.6" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="0.5" fill="#E8E4DA">160</text><text x="466.1" y="607.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="0.5" fill="#E8E4DA">130</text><text x="400.0" y="618.0" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="0.5" fill="#E8E4DA">120</text><text x="286.6" y="585.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="0.5" fill="#E8E4DA">100</text><text x="214.7" y="511.0" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="0.5" fill="#E8E4DA">90</text><text x="186.0" y="404.0" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="0.5" fill="#E8E4DA">80</text><text x="224.7" y="281.3" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="0.5" fill="#E8E4DA">70</text><text x="344.6" y="197.3" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="0.5" fill="#E8E4DA">60</text>
+        <text x="400" y="191" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" letter-spacing="1.6" fill="#C5A059">TACHYMÈTRE</text>
+      </g>
+    
+
+  <!-- Dial Face -->
+  <circle cx="400" cy="400" r="202" fill="url(#dialGrad)" stroke="#7D6027" stroke-width="1.5"/>
+  <circle cx="400" cy="400" r="196" fill="none" stroke="#C5A059" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Wordmark -->
+  <text x="400" y="324" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="13" letter-spacing="3.5" fill="#C5A059">MAISON VALCOUR</text>
+  <text x="400" y="344" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" letter-spacing="2.4" fill="#F4F1EA" opacity="0.72">MERIDIAN</text>
+  <text x="400" y="556" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" letter-spacing="2" fill="#F4F1EA" opacity="0.58">CHRONOGRAPH · 1968</text>
+
+  
+    <g>
+      <circle cx="312" cy="400" r="44" fill="#0B0B0D" stroke="rgba(197,160,89,0.55)" stroke-width="1.2"/>
+      <circle cx="312" cy="400" r="40" fill="none" stroke="rgba(197,160,89,0.55)" stroke-opacity="0.35" stroke-dasharray="1.5 5.5" stroke-width="3"/>
+      <line x1="312" y1="400" x2="295" y2="370.5551362713291" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="312" cy="400" r="2.8" fill="#C5A059"/>
+      <text x="312" y="426" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" letter-spacing="1" fill="rgba(197,160,89,0.55)">60</text>
+    </g>
+    <g>
+      <circle cx="488" cy="400" r="44" fill="#0B0B0D" stroke="rgba(197,160,89,0.55)" stroke-width="1.2"/>
+      <circle cx="488" cy="400" r="40" fill="none" stroke="rgba(197,160,89,0.55)" stroke-opacity="0.35" stroke-dasharray="1.5 5.5" stroke-width="3"/>
+      <line x1="488" y1="400" x2="514.0455110660453" y2="378.14522127065766" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="488" cy="400" r="2.8" fill="#C5A059"/>
+      <text x="488" y="426" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" letter-spacing="1" fill="rgba(197,160,89,0.55)">30</text>
+    </g>
+    <g>
+      <circle cx="400" cy="492" r="42" fill="#0B0B0D" stroke="rgba(197,160,89,0.55)" stroke-width="1.2"/>
+      <circle cx="400" cy="492" r="38" fill="none" stroke="rgba(197,160,89,0.55)" stroke-opacity="0.35" stroke-dasharray="1.5 5.5" stroke-width="3"/>
+      <line x1="400" y1="492" x2="400" y2="460" stroke="#C5A059" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="400" cy="492" r="2.8" fill="#C5A059"/>
+      <text x="400" y="517" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" letter-spacing="1" fill="rgba(197,160,89,0.55)">12</text>
+    </g>
+  <line x1="400.0" y1="214.0" x2="400.0" y2="202.0" stroke="rgba(244,241,234,0.38)" stroke-width="1.8" /><line x1="420.0" y1="210.0" x2="420.7" y2="203.1" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="439.7" y1="213.2" x2="441.2" y2="206.3" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="459.0" y1="218.3" x2="461.2" y2="211.7" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="477.7" y1="225.5" x2="480.5" y2="219.1" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="493.0" y1="238.9" x2="499.0" y2="228.5" stroke="rgba(244,241,234,0.38)" stroke-width="1.8" /><line x1="512.3" y1="245.5" x2="516.4" y2="239.8" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="527.8" y1="258.1" x2="532.5" y2="252.9" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="541.9" y1="272.2" x2="547.1" y2="267.5" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="554.5" y1="287.7" x2="560.2" y2="283.6" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="561.1" y1="307.0" x2="571.5" y2="301.0" stroke="rgba(244,241,234,0.38)" stroke-width="1.8" /><line x1="574.5" y1="322.3" x2="580.9" y2="319.5" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="581.7" y1="341.0" x2="588.3" y2="338.8" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="586.8" y1="360.3" x2="593.7" y2="358.8" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="590.0" y1="380.0" x2="596.9" y2="379.3" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="586.0" y1="400.0" x2="598.0" y2="400.0" stroke="rgba(244,241,234,0.38)" stroke-width="1.8" /><line x1="590.0" y1="420.0" x2="596.9" y2="420.7" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="586.8" y1="439.7" x2="593.7" y2="441.2" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="581.7" y1="459.0" x2="588.3" y2="461.2" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="574.5" y1="477.7" x2="580.9" y2="480.5" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="561.1" y1="493.0" x2="571.5" y2="499.0" stroke="rgba(244,241,234,0.38)" stroke-width="1.8" /><line x1="554.5" y1="512.3" x2="560.2" y2="516.4" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="541.9" y1="527.8" x2="547.1" y2="532.5" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="527.8" y1="541.9" x2="532.5" y2="547.1" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="512.3" y1="554.5" x2="516.4" y2="560.2" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="493.0" y1="561.1" x2="499.0" y2="571.5" stroke="rgba(244,241,234,0.38)" stroke-width="1.8" /><line x1="477.7" y1="574.5" x2="480.5" y2="580.9" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="459.0" y1="581.7" x2="461.2" y2="588.3" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="439.7" y1="586.8" x2="441.2" y2="593.7" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="420.0" y1="590.0" x2="420.7" y2="596.9" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="400.0" y1="586.0" x2="400.0" y2="598.0" stroke="rgba(244,241,234,0.38)" stroke-width="1.8" /><line x1="380.0" y1="590.0" x2="379.3" y2="596.9" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="360.3" y1="586.8" x2="358.8" y2="593.7" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="341.0" y1="581.7" x2="338.8" y2="588.3" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="322.3" y1="574.5" x2="319.5" y2="580.9" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="307.0" y1="561.1" x2="301.0" y2="571.5" stroke="rgba(244,241,234,0.38)" stroke-width="1.8" /><line x1="287.7" y1="554.5" x2="283.6" y2="560.2" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="272.2" y1="541.9" x2="267.5" y2="547.1" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="258.1" y1="527.8" x2="252.9" y2="532.5" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="245.5" y1="512.3" x2="239.8" y2="516.4" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="238.9" y1="493.0" x2="228.5" y2="499.0" stroke="rgba(244,241,234,0.38)" stroke-width="1.8" /><line x1="225.5" y1="477.7" x2="219.1" y2="480.5" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="218.3" y1="459.0" x2="211.7" y2="461.2" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="213.2" y1="439.7" x2="206.3" y2="441.2" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="210.0" y1="420.0" x2="203.1" y2="420.7" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="214.0" y1="400.0" x2="202.0" y2="400.0" stroke="rgba(244,241,234,0.38)" stroke-width="1.8" /><line x1="210.0" y1="380.0" x2="203.1" y2="379.3" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="213.2" y1="360.3" x2="206.3" y2="358.8" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="218.3" y1="341.0" x2="211.7" y2="338.8" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="225.5" y1="322.3" x2="219.1" y2="319.5" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="238.9" y1="307.0" x2="228.5" y2="301.0" stroke="rgba(244,241,234,0.38)" stroke-width="1.8" /><line x1="245.5" y1="287.7" x2="239.8" y2="283.6" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="258.1" y1="272.2" x2="252.9" y2="267.5" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="272.2" y1="258.1" x2="267.5" y2="252.9" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="287.7" y1="245.5" x2="283.6" y2="239.8" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="307.0" y1="238.9" x2="301.0" y2="228.5" stroke="rgba(244,241,234,0.38)" stroke-width="1.8" /><line x1="322.3" y1="225.5" x2="319.5" y2="219.1" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="341.0" y1="218.3" x2="338.8" y2="211.7" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="360.3" y1="213.2" x2="358.8" y2="206.3" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><line x1="380.0" y1="210.0" x2="379.3" y2="203.1" stroke="rgba(244,241,234,0.38)" stroke-width="0.9" /><g transform="translate(400.0,239.0) rotate(0)" >
+          <rect x="-7" y="-15" width="4.5" height="30" rx="1" fill="#C5A059"/>
+          <rect x="2.5" y="-15" width="4.5" height="30" rx="1" fill="#C5A059"/>
+        </g><rect x="-2.8" y="-12.0" width="5.6" height="24" rx="1.2" transform="translate(482.0,258.0) rotate(30)" fill="#C5A059" /><rect x="-2.8" y="-12.0" width="5.6" height="24" rx="1.2" transform="translate(542.0,318.0) rotate(60)" fill="#C5A059" /><rect x="-2.8" y="-15.0" width="5.6" height="30" rx="1.2" transform="translate(561.0,400.0) rotate(90)" fill="#C5A059" /><rect x="-2.8" y="-12.0" width="5.6" height="24" rx="1.2" transform="translate(542.0,482.0) rotate(120)" fill="#C5A059" /><rect x="-2.8" y="-12.0" width="5.6" height="24" rx="1.2" transform="translate(482.0,542.0) rotate(150)" fill="#C5A059" /><rect x="-2.8" y="-15.0" width="5.6" height="30" rx="1.2" transform="translate(400.0,561.0) rotate(180)" fill="#C5A059" /><rect x="-2.8" y="-12.0" width="5.6" height="24" rx="1.2" transform="translate(318.0,542.0) rotate(210)" fill="#C5A059" /><rect x="-2.8" y="-12.0" width="5.6" height="24" rx="1.2" transform="translate(258.0,482.0) rotate(240)" fill="#C5A059" /><rect x="-2.8" y="-15.0" width="5.6" height="30" rx="1.2" transform="translate(239.0,400.0) rotate(270)" fill="#C5A059" /><rect x="-2.8" y="-12.0" width="5.6" height="24" rx="1.2" transform="translate(258.0,318.0) rotate(300)" fill="#C5A059" /><rect x="-2.8" y="-12.0" width="5.6" height="24" rx="1.2" transform="translate(318.0,258.0) rotate(330)" fill="#C5A059" />
+  
+    <g filter="url(#handShadow)">
+      <!-- Hour hand -->
+      <g transform="translate(400,400) rotate(-55)" >
+        <polygon points="0,-116 -9,18 0,28 9,18" fill="#F4F1EA" stroke="#C5A059" stroke-width="1"/>
+        <line x1="0" y1="-98" x2="0" y2="-16" stroke="#0B0B0D" stroke-opacity="0.22" stroke-width="1.5"/>
+      </g>
+      <!-- Minute hand -->
+      <g transform="translate(400,400) rotate(58)" >
+        <polygon points="0,-162 -7,22 0,32 7,22" fill="#F4F1EA" stroke="#C5A059" stroke-width="1"/>
+        <line x1="0" y1="-142" x2="0" y2="-18" stroke="#0B0B0D" stroke-opacity="0.22" stroke-width="1.2"/>
+      </g>
+      <!-- Second hand -->
+      <g transform="translate(400,400) rotate(142)" >
+        <line x1="0" y1="42" x2="0" y2="-172" stroke="#C5A059" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="0" cy="-124" r="5" fill="#C5A059"/>
+        <circle cx="0" cy="30" r="3.5" fill="none" stroke="#C5A059" stroke-width="1.6"/>
+      </g>
+      <circle cx="400" cy="400" r="9.5" fill="#C5A059" stroke="#0B0B0D" stroke-width="1.5"/>
+      <circle cx="400" cy="400" r="3.5" fill="#0B0B0D"/>
+    </g>
+  
+
+  <!-- Sapphire Crystal Reflection -->
+  <circle cx="400" cy="400" r="202" fill="url(#crystalSheen)"/>
+  <circle cx="400" cy="400" r="202" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+</svg>

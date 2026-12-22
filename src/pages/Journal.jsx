@@ -1,84 +1,45 @@
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 
-import { BookOpen, Clock } from "lucide-react";
+const LUXURY_EASE = [0.22, 1, 0.36, 1];
 
-const articles = [
-  {
-    id: 1,
-    category: "HOROLOGY",
-    title: "The Art of Mechanical Watchmaking",
-    description:
-      "Discover the extraordinary craftsmanship behind mechanical timepieces and the intricate movements that bring them to life.",
-    read: "5 MIN READ",
-  },
-  {
-    id: 2,
-    category: "COLLECTOR'S GUIDE",
-    title: "Building a Timeless Watch Collection",
-    description:
-      "Explore the essentials of collecting luxury watches and choosing timepieces that preserve their value and heritage.",
-    read: "7 MIN READ",
-  },
-  {
-    id: 3,
-    category: "HERITAGE",
-    title: "The Legacy of Vintage Timepieces",
-    description:
-      "Travel through horological history and discover why vintage watches remain treasured by collectors worldwide.",
-    read: "6 MIN READ",
-  },
-];
-
-function Journal() {
+/**
+ * TEMPORARY PLACEHOLDER — Route: /journal
+ * Assigned branch: feat/journal-wishlist
+ * Replace this file with the editorial journal stories, wishlist integration,
+ * and private viewing booking modal.
+ */
+export default function Journal() {
   return (
-    <main className="min-h-screen bg-[#0c0c0c] text-[#f5f0e8] px-6 py-16">
-      <div className="max-w-6xl mx-auto">
+    <section className="chronos-container flex min-h-[70vh] flex-col items-center justify-center py-24 text-center">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: LUXURY_EASE }}
+        className="max-w-2xl"
+      >
+        <p className="eyebrow-gold">Temporary Placeholder · feat/journal-wishlist</p>
+        <h1 className="mt-5 font-serif text-4xl font-normal tracking-wide text-ivory sm:text-5xl">
+          The Journal
+        </h1>
+        <div className="gold-divider mx-auto my-8 w-40" />
+        <p className="text-sm leading-relaxed text-slate-muted sm:text-base">
+          This route is ready for the <span className="text-ivory">feat/journal-wishlist</span>{' '}
+          branch to implement horological essays, saved wishlist curation, and the private viewing
+          modal.
+        </p>
 
-        <div className="text-center mb-16">
-          <BookOpen className="mx-auto text-[#c5a46d] mb-5" size={35} />
-
-          <p className="text-[#c5a46d] tracking-[0.35em] text-sm">
-            STORIES BEYOND TIME
-          </p>
-
-          <h1 className="text-5xl font-serif mt-5">
-            The Collector's Journal
-          </h1>
-
-          <p className="text-gray-400 mt-5 max-w-xl mx-auto">
-            A celebration of horological heritage,
-            craftsmanship and timeless elegance.
-          </p>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <Link to="/collection" className="btn-gold">
+            View Collection
+            <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+          </Link>
+          <Link to="/" className="btn-outline-gold">
+            Return Home
+          </Link>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {articles.map((article) => (
-            <article
-              key={article.id}
-              className="border border-[#393126] p-7 hover:border-[#c5a46d] transition duration-300"
-            >
-              <p className="text-[#c5a46d] text-xs tracking-widest">
-                {article.category}
-              </p>
-
-              <h2 className="font-serif text-2xl mt-6 mb-5">
-                {article.title}
-              </h2>
-
-              <p className="text-gray-400 leading-7">
-                {article.description}
-              </p>
-
-              <div className="flex items-center gap-2 mt-8 text-xs text-[#c5a46d]">
-                <Clock size={15} />
-                {article.read}
-              </div>
-            </article>
-          ))}
-        </div>
-
-      </div>
-    </main>
+      </motion.div>
+    </section>
   );
 }
-
-export default Journal;

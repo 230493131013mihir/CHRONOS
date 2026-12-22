@@ -13,9 +13,9 @@ Our platform offers an elegant digital shopping experience with curated collecti
 - **Project Name:** CHRONOS
 - **Category:** Luxury E-commerce Web Application
 - **Frontend:** React.js (Vite)
-- **Styling:** Tailwind CSS
-- **Routing:** React Router DOM
-- **Animations:** Framer Motion
+- **Styling:** Tailwind CSS (v4 with `@tailwindcss/vite`)
+- **Routing:** React Router DOM (v7)
+- **Animations:** Framer Motion (v12) — shared easing `[0.22, 1, 0.36, 1]`
 - **Icons:** Lucide React
 - **State Management:** React Context API
 - **Storage:** LocalStorage
@@ -40,20 +40,89 @@ This project is developed collaboratively by a five-member team using Git and Gi
 
 ## Team Members
 
-| Name | Role | Responsibilities |
-|---|---|---|
-| Mihir | Team Leader | Project Foundation, GitHub Management & Integration |
-| Kunal | Frontend Developer | Homepage & Editorial |
-| Vaishnavi | Frontend Developer | Product Catalog & Filters |
-| Om | Frontend Developer | Product Details & Interactive Features |
-| Roshni | Frontend Developer | Cart, Checkout, Journal & Wishlist |
+| Name | Role | Branch | Responsibilities |
+|---|---|---|---|
+| Mihir | Team Leader | `feat/mihir-foundation` | Project Foundation, GitHub Management & Integration |
+| Kunal | Frontend Developer | `feat/home-editorial` | Homepage & Editorial |
+| Vaishnavi | Frontend Developer | `feat/catalog-filters` | Product Catalog & Filters |
+| Om | Frontend Developer | `feat/product-detail` | Product Details & Interactive Features |
+| Roshni | Frontend Developer | `feat/cart-checkout` / `feat/journal-wishlist` | Cart, Checkout, Journal & Wishlist |
 
 ### Git Branch Strategy
 
 Each team member will work on a dedicated feature branch. All completed features will be submitted through Pull Requests and reviewed before merging into `main`.
+
 ## Git Workflow
 
 Each team member will work on a dedicated feature branch. Changes will be submitted through Pull Requests and reviewed before merging into the main branch.
+
+## Design System
+
+| Token | Hex | Tailwind Utility |
+|---|---|---|
+| Obsidian Black | `#0B0B0D` | `bg-obsidian`, `text-obsidian` |
+| Deep Charcoal | `#141418` | `bg-charcoal` |
+| Crisp Ivory | `#F4F1EA` | `text-ivory`, `bg-ivory` |
+| Muted Slate | `#8E8E93` | `text-slate-muted` |
+| Champagne Gold | `#C5A059` | `text-gold`, `bg-gold`, `border-gold` |
+| Platinum Silver | `#C8CCD4` | `text-platinum`, `border-platinum` |
+
+- **Headings:** `Playfair Display` (`font-serif`)
+- **Body / UI:** `Inter` (`font-sans`)
+
+## Folder Structure
+
+```text
+CHRONOS/
+├── public/
+│   ├── favicon.svg
+│   └── images/
+│       └── watches/          # 12 day + 12 night lume SVG illustrations
+├── src/
+│   ├── assets/
+│   │   └── .gitkeep
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   └── Footer.jsx
+│   ├── context/
+│   │   ├── CartContext.jsx
+│   │   └── WishlistContext.jsx
+│   ├── data/
+│   │   └── watches.js
+│   ├── pages/
+│   │   ├── Home.jsx          # Placeholder → feat/home-editorial
+│   │   ├── Collection.jsx    # Placeholder → feat/catalog-filters
+│   │   ├── WatchDetail.jsx   # Placeholder → feat/product-detail
+│   │   ├── Journal.jsx       # Placeholder → feat/journal-wishlist
+│   │   └── Checkout.jsx      # Placeholder → feat/cart-checkout
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── index.html
+├── package.json
+├── vite.config.js
+├── README.md
+└── .gitignore
+```
+
+## Shared Foundation API
+
+> **Demonstration Notice:** All 12 watches, watchmaking maisons, and mechanical specifications in `src/data/watches.js` are fictional demonstration entries and do not represent genuine products from real luxury manufacturers.
+
+- **`Navbar`** (`src/components/Navbar.jsx`): Default export `Navbar({ onWishlistClick, onCartClick })`. Displays global navigation and live wishlist/bag badges; optional drawer callbacks default to `WishlistContext.openWishlist()` and `CartContext.openCart()`.
+- **`Footer`** (`src/components/Footer.jsx`): Default export `Footer()`. Boutique overview, collection links, journal/checkout links, placeholder salon contact details, and demo newsletter signup.
+- **`CartContext`** (`src/context/CartContext.jsx`): Exports `CartProvider`, `useCart`. LocalStorage key: `chronos_cart_v1`. Exposes `cartItems`, `addToCart`, `removeFromCart`, `updateQuantity` (clamped ≥ 1), `clearCart`, `cartTotal`, `itemCount`, `isCartOpen`, `setIsCartOpen`, `openCart`, `closeCart`.
+- **`WishlistContext`** (`src/context/WishlistContext.jsx`): Exports `WishlistProvider`, `useWishlist`. LocalStorage key: `chronos_wishlist_v1`. Exposes `wishlistItems` (watch ID strings), `wishlistCount`, `addToWishlist`, `removeFromWishlist`, `toggleWishlist`, `isWishlisted`, `clearWishlist`, `isWishlistOpen`, `setIsWishlistOpen`, `openWishlist`, `closeWishlist`.
+- **`watches`** (`src/data/watches.js`): Exports `watches`, `CATALOG_NOTICE`, `watchCategories`, `getWatchById(id)`. Each watch includes `id`, `name`, `brand`, `category`, `price`, `year`, `movement`, `caseSize`, `strap`, `image`, `lumeImage`, `variants`, `description`, `specs`.
+
+## Getting Started
+
+```bash
+npm install
+npm run dev      # Start local development server (http://localhost:5173)
+npm run build    # Create production bundle in dist/
+npm run preview  # Preview the production build locally
+```
 
 ## Project Goal
 
