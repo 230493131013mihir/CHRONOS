@@ -1,87 +1,118 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-/**
- * Shared LocalStorage key so Roshni's Cart & Wishlist module can read/write
- * the same saved collection without creating a competing wishlist store.
- */
-export const WISHLIST_STORAGE_KEY = 'chronos_wishlist';
+export const WISHLIST_STORAGE_KEY = 'chronos_wishlist_v1';
 
 const WishlistContext = createContext(null);
 
-function loadStoredWishlist() {
-  if (typeof window === 'undefined') return [];
+const resolveWatchId = (watchOrId) => {
+  if (typeof watchOrId === 'string') {
+    const trimmed = watchOrId.trim();
+    return trimmed || null;
+  }
+  if (watchOrId && typeof watchOrId === 'object' && typeof watchOrId.id === 'string') {
+    const trimmed = watchOrId.id.trim();
+    return trimmed || null;
+  }
+  return null;
+};
+
+const loadWishlistFromStorage = () => {
+  if (typeof window === 'undefined' || !window.localStorage) {
+    return [];
+  }
+
   try {
     const raw = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    // Ensure unique string IDs only
-    return Array.from(new Set(parsed.filter((id) => typeof id === 'string')));
+    const validIds = parsed
+      .filter((entry) => typeof entry === 'string' && entry.trim().length > 0)
+      .map((entry) => entry.trim());
+    return Array.from(new Set(validIds));
   } catch {
     return [];
   }
-}
+};
 
-/**
- * WishlistProvider
- * Stores saved watch IDs in React state synced with LocalStorage.
- * Integration note: If the team introduces a combined StoreContext later,
- * replace this provider import at the app root while keeping `useWishlist()` intact.
- */
 export function WishlistProvider({ children }) {
-  const [wishlistIds, setWishlistIds] = useState(loadStoredWishlist);
+  const [wishlistItems, setWishlistItems] = useState(loadWishlistFromStorage);
+  const [isWishlistOpen, setIsWishlistOpen] = useState(false);
 
   useEffect(() => {
+    if (typeof window === 'undefined' || !window.localStorage) return;
     try {
-      window.localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlistIds));
+      window.localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlistItems));
     } catch {
-      // Ignore storage quota or privacy-mode errors gracefully
+      // Ignore storage quota or private-browsing errors safely.
     }
-  }, [wishlistIds]);
+  }, [wishlistItems]);
 
-  const addToWishlist = useCallback((watchId) => {
-    if (!watchId) return;
-    setWishlistIds((prev) => (prev.includes(watchId) ? prev : [...prev, watchId]));
+  const addToWishlist = useCallback((watchOrId) => {
+    const id = resolveWatchId(watchOrId);
+    if (!id) return;
+    setWishlistItems((prev) => (prev.includes(id) ? prev : [...prev, id]));
   }, []);
 
-  const removeFromWishlist = useCallback((watchId) => {
-    if (!watchId) return;
-    setWishlistIds((prev) => prev.filter((id) => id !== watchId));
+  const removeFromWishlist = useCallback((watchOrId) => {
+    const id = resolveWatchId(watchOrId);
+    if (!id) return;
+    setWishlistItems((prev) => prev.filter((item) => item !== id));
   }, []);
 
-  const toggleWishlist = useCallback((watchId) => {
-    if (!watchId) return;
-    setWishlistIds((prev) =>
-      prev.includes(watchId) ? prev.filter((id) => id !== watchId) : [...prev, watchId]
+  const toggleWishlist = useCallback((watchOrId) => {
+    const id = resolveWatchId(watchOrId);
+    if (!id) return;
+    setWishlistItems((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   }, []);
 
-  const isInWishlist = useCallback(
-    (watchId) => wishlistIds.includes(watchId),
-    [wishlistIds]
+  const isWishlisted = useCallback(
+    (watchOrId) => {
+      const id = resolveWatchId(watchOrId);
+      if (!id) return false;
+      return wishlistItems.includes(id);
+    },
+    [wishlistItems]
   );
 
   const clearWishlist = useCallback(() => {
-    setWishlistIds([]);
+    setWishlistItems([]);
   }, []);
+
+  const openWishlist = useCallback(() => setIsWishlistOpen(true), []);
+  const closeWishlist = useCallback(() => setIsWishlistOpen(false), []);
+
+  const wishlistCount = wishlistItems.length;
 
   const value = useMemo(
     () => ({
-      wishlistIds,
-      wishlistCount: wishlistIds.length,
+      wishlistItems,
+      wishlistIds: wishlistItems,
+      wishlistCount,
       addToWishlist,
       removeFromWishlist,
       toggleWishlist,
-      isInWishlist,
+      isWishlisted,
+      isInWishlist: isWishlisted,
       clearWishlist,
+      isWishlistOpen,
+      setIsWishlistOpen,
+      openWishlist,
+      closeWishlist,
     }),
     [
-      wishlistIds,
+      wishlistItems,
+      wishlistCount,
       addToWishlist,
       removeFromWishlist,
       toggleWishlist,
-      isInWishlist,
+      isWishlisted,
       clearWishlist,
+      isWishlistOpen,
+      openWishlist,
+      closeWishlist,
     ]
   );
 
@@ -95,3 +126,5 @@ export function useWishlist() {
   }
   return context;
 }
+
+export default WishlistContext;
