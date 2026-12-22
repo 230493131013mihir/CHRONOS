@@ -8,6 +8,8 @@ import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import Collection from './pages/Collection.jsx';
+import ProductCatalog from './pages/ProductCatalog.jsx';
+import ProductDetailPlaceholder from './pages/ProductDetailPlaceholder.jsx';
 import WatchDetail from './pages/WatchDetail.jsx';
 import Journal from './pages/Journal.jsx';
 import Checkout from './pages/Checkout.jsx';
@@ -113,6 +115,8 @@ function AppShell() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/collection" element={<Collection />} />
+          <Route path="/products" element={<ProductCatalog />} />
+          <Route path="/products/:id" element={<ProductDetailPlaceholder />} />
           <Route path="/watch/:id" element={<WatchDetail />} />
           <Route path="/journal" element={<Journal />} />
           <Route path="/checkout" element={<Checkout />} />

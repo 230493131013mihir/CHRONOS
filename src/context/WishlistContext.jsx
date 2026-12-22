@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-const STORAGE_KEY = 'chronos_wishlist_v1';
+export const WISHLIST_STORAGE_KEY = 'chronos_wishlist_v1';
 
 const WishlistContext = createContext(null);
 
@@ -22,7 +22,7 @@ const loadWishlistFromStorage = () => {
   }
 
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
@@ -42,7 +42,7 @@ export function WishlistProvider({ children }) {
   useEffect(() => {
     if (typeof window === 'undefined' || !window.localStorage) return;
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(wishlistItems));
+      window.localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlistItems));
     } catch {
       // Ignore storage quota or private-browsing errors safely.
     }
@@ -89,11 +89,13 @@ export function WishlistProvider({ children }) {
   const value = useMemo(
     () => ({
       wishlistItems,
+      wishlistIds: wishlistItems,
       wishlistCount,
       addToWishlist,
       removeFromWishlist,
       toggleWishlist,
       isWishlisted,
+      isInWishlist: isWishlisted,
       clearWishlist,
       isWishlistOpen,
       setIsWishlistOpen,
